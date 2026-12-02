@@ -1,0 +1,13 @@
+II Seminário Meninas e Mulheres Cientistas (2026) — Pasta de Imagens Otimizadas
+=================================================================================
+
+Coloque nesta pasta (img/seminario/) os arquivos de imagem otimizados na Etapa 1 do Guia:
+
+2. seminario-topo-mobile-1080.webp  (1080 x 1080 px, 1:1, até 200 KB) — Arte do topo (celular - opcional)
+
+6. seminario-padlet-miniatura.webp  (1200 x 675 px, 16:9, até 150 KB) — Miniatura do Mural da Rede (Padlet)
+
+Observação: O componente components/seminario.js já referencia exatamente esses nomes de arquivos
+e exibe automaticamente cada imagem assim que adicionada à pasta (ou utiliza um fallback visual
+institucional caso o arquivo ainda não esteja presente).
+

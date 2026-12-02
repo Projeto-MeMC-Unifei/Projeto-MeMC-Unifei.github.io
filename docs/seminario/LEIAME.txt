@@ -1,0 +1,9 @@
+II Seminário Meninas e Mulheres Cientistas (2026) — Pasta de Documentos
+=======================================================================
+
+Coloque nesta pasta (docs/seminario/) o PDF da programação completa do evento:
+
+1. ii-seminario-programacao-completa.pdf (até 2 MB)
+
+Observação: O botão "Baixar programação completa (PDF)" no Bloco 3 da página do II Seminário
+já aponta para docs/seminario/ii-seminario-programacao-completa.pdf.

@@ -67,3 +67,386 @@
     color: white !important;
     border-color: #E1267A !important;
 }
+
+/* =========================================================================
+   II Seminário 2026 — CSS estritamente isolado (.seminario-2026 e .sem-aviso-home)
+   Paleta mapeada diretamente às cores oficiais da Rede MeMC declaradas no index.html:
+   - memc-roxo-escuro: #23073A
+   - memc-roxo-medio:  #58288E
+   - memc-rosa:        #E1267A
+   - memc-amarelo:     #FAC03E
+   ========================================================================= */
+.seminario-2026 {
+    --sem-amarelo: #FAC03E;
+    --sem-texto: #23073A;
+    --sem-primaria: #58288E;
+    --sem-primaria-texto: #FFFFFF;
+    --sem-destaque-rosa: #E1267A;
+    --sem-raio: 24px;
+    --sem-largura: 1120px;
+    color: var(--sem-texto);
+    overflow-wrap: anywhere;
+    width: 100%;
+    max-width: var(--sem-largura);
+    margin: 0 auto;
+}
+
+.seminario-2026 *,
+.seminario-2026 *::before,
+.seminario-2026 *::after {
+    box-sizing: border-box;
+}
+
+/* --- Proteção geral das imagens (evita distorção e estouro horizontal) --- */
+.seminario-2026 img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Acessibilidade: texto exclusivo para leitor de tela --- */
+.seminario-2026 .sem-sr {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: -1px;
+}
+
+/* --- Âncoras não ficam escondidas atrás do cabeçalho fixo --- */
+.seminario-2026 [id] {
+    scroll-margin-top: 96px;
+}
+
+/* --- Blocos --- */
+.seminario-2026 .sem-bloco {
+    max-width: var(--sem-largura);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Bloco 1: Topo (arte 1920x480 em proporção natural, sem cortes laterais) --- */
+.seminario-2026 .sem-topo {
+    max-width: var(--sem-largura);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.seminario-2026 .sem-topo__img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.seminario-2026 .sem-chamada {
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+/* --- Botões do Seminário --- */
+.seminario-2026 .sem-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.seminario-2026 .sem-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.925rem;
+    text-decoration: none;
+    background: var(--sem-primaria);
+    color: var(--sem-primaria-texto);
+    border: 2px solid var(--sem-primaria);
+    transition: all 0.2s ease;
+}
+
+.seminario-2026 .sem-btn--secundario {
+    background: transparent;
+    color: var(--sem-primaria);
+}
+
+.seminario-2026 .sem-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.seminario-2026 .sem-btn:focus-visible,
+.seminario-2026 a:focus-visible {
+    outline: 3px solid var(--sem-amarelo);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .seminario-2026 .sem-botoes .sem-btn {
+        width: 100%;
+    }
+}
+
+/* --- Bloco 2: Sobre (compacto, somente texto e cartaz) --- */
+.seminario-2026 .sem-sobre__grid {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (min-width: 860px) {
+    .seminario-2026 .sem-sobre__grid {
+        grid-template-columns: 1fr 240px;
+    }
+}
+
+.seminario-2026 .sem-cartaz {
+    display: block;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.seminario-2026 .sem-cartaz img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+/* --- Bloco 3: Programação --- */
+.seminario-2026 .sem-prog__grid {
+    display: grid;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .seminario-2026 .sem-prog__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.seminario-2026 .sem-prog__dia {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.seminario-2026 .sem-prog__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.seminario-2026 .sem-prog__lista li {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(35, 7, 58, 0.08);
+}
+
+.seminario-2026 .sem-prog__lista li:last-child {
+    border-bottom: 0;
+}
+
+.seminario-2026 .sem-hora {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.seminario-2026 .sem-download {
+    text-align: center;
+    margin: 24px 0 0;
+}
+
+/* --- Destaque reforçado do Local no Bloco de Programação --- */
+.seminario-2026 .sem-local-destaque {
+    margin: 28px 0 0;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(250, 192, 62, 0.16);
+    border: 2px solid var(--sem-amarelo);
+    border-left: 8px solid var(--sem-destaque-rosa);
+    border-radius: 16px;
+}
+
+@media (max-width: 520px) {
+    .seminario-2026 .sem-local-destaque {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* --- Bloco 4: Roda de conversa --- */
+.seminario-2026 .sem-selo {
+    display: inline-flex;
+    align-items: center;
+    background: var(--sem-amarelo);
+    color: var(--sem-texto);
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+}
+
+.seminario-2026 .sem-roda__info {
+    font-weight: 700;
+}
+
+.seminario-2026 .sem-roda__destaque {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--sem-primaria);
+}
+
+.seminario-2026 .sem-convidadas {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+@media (min-width: 700px) {
+    .seminario-2026 .sem-convidadas {
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+    }
+}
+
+.seminario-2026 .sem-convidada {
+    text-align: center;
+}
+
+.seminario-2026 .sem-convidada__foto {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    margin: 0 auto;
+    border: 4px solid var(--sem-amarelo);
+}
+
+.seminario-2026 .sem-convidada p {
+    text-align: left;
+}
+
+/* --- Iframes responsivos (Padlet e Mapa) --- */
+.seminario-2026 .sem-embed {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.seminario-2026 .sem-embed--mural {
+    height: 540px;
+    margin: 16px 0 24px;
+}
+
+/* --- Bloco 6: Local e como chegar (compacto para caber inteiro na tela) --- */
+.seminario-2026 .sem-local__grid {
+    display: grid;
+    gap: 20px;
+    align-items: stretch;
+}
+
+@media (min-width: 900px) {
+    .seminario-2026 .sem-local__grid {
+        grid-template-columns: 5fr 7fr;
+    }
+}
+
+.seminario-2026 .sem-embed--mapa {
+    height: 360px;
+    min-height: 320px;
+}
+
+@media (max-width: 899px) {
+    .seminario-2026 .sem-embed--mural {
+        height: 480px;
+    }
+    .seminario-2026 .sem-embed--mapa {
+        height: 300px;
+        min-height: 260px;
+    }
+}
+
+.seminario-2026 .sem-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+}
+
+/* --- Bloco 7: Faixa de destaque --- */
+.seminario-2026 .sem-faixa-destaque {
+    background: var(--sem-amarelo);
+    color: var(--sem-texto);
+    font-weight: 800;
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.seminario-2026 iframe {
+    max-width: 100%;
+}
+
+/* --- Destaque na Página Inicial (Etapa 10) --- */
+.sem-aviso-home {
+    margin: 0 auto 24px;
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.sem-aviso-home__btn {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #FAC03E;
+    color: #23073A;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    border: 2px solid #23073A;
+    transition: all 0.2s ease;
+}
+
+.sem-aviso-home__btn:hover,
+.sem-aviso-home__btn:focus-visible {
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+    outline: 2px solid #23073A;
+    outline-offset: 2px;
+}
+
+.sem-aviso-home__selo {
+    background: #23073A;
+    color: #FAC03E;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}

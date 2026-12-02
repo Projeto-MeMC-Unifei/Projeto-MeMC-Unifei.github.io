@@ -53,6 +53,7 @@
     <script src="components/subsedes.js"></script>
     <script src="components/egressas.js"></script>
     <script src="components/pesquisadores.js"></script>
+    <script src="components/seminario.js"></script>
 
     <!-- Leaflet CSS & JS (Comentados - Mapa antigo mantido em comentário) -->
     <!-- 
@@ -62,7 +63,7 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="components/mapa.js"></script> 
     -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -157,6 +158,9 @@
                     class="nav-link cursor-pointer text-neutral-700 hover:text-memc-rosa hover:bg-neutral-100 transition-all font-semibold text-xs lg:text-sm xl:text-base px-3 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-memc-rosa">Publicações</button>
                 <button type="button" onclick="mudarAba('egressas')" data-aba="egressas"
                     class="nav-link cursor-pointer text-neutral-700 hover:text-memc-roxo-medio hover:bg-neutral-100 transition-all font-semibold text-xs lg:text-sm xl:text-base px-3 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-memc-roxo-medio">Egressas</button>
+                <button type="button" onclick="mudarAba('ii-seminario')" data-aba="ii-seminario"
+                    class="nav-link cursor-pointer text-neutral-700 hover:text-memc-roxo-medio hover:bg-neutral-100 transition-all font-semibold text-xs lg:text-sm xl:text-base px-3 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-memc-amarelo">II
+                    Seminário</button>
                 <button type="button" onclick="mudarAba('editais')" data-aba="editais"
                     class="nav-link cursor-pointer text-neutral-700 hover:text-memc-verde hover:bg-neutral-100 transition-all font-semibold text-xs lg:text-sm xl:text-base px-3 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-memc-verde">Editais</button>
                 <button type="button" onclick="mudarAba('contatos')" data-aba="contatos"
@@ -208,6 +212,9 @@
                 class="text-left py-2 px-3 text-neutral-800 hover:bg-memc-rosa/10 hover:text-memc-rosa rounded-lg font-semibold transition-colors">Publicações</button>
             <button type="button" onclick="mudarAba('egressas')" data-aba-mobile="egressas"
                 class="text-left py-2 px-3 text-neutral-800 hover:bg-memc-roxo-medio/10 hover:text-memc-roxo-medio rounded-lg font-semibold transition-colors">Egressas</button>
+            <button type="button" onclick="mudarAba('ii-seminario')" data-aba-mobile="ii-seminario"
+                class="text-left py-2 px-3 text-neutral-800 hover:bg-memc-amarelo/20 hover:text-memc-roxo-escuro rounded-lg font-semibold transition-colors">II
+                Seminário</button>
             <button type="button" onclick="mudarAba('editais')" data-aba-mobile="editais"
                 class="text-left py-2 px-3 text-neutral-800 hover:bg-memc-verde/10 hover:text-memc-verde rounded-lg font-semibold transition-colors">Editais</button>
             <button type="button" onclick="mudarAba('contatos')" data-aba-mobile="contatos"
@@ -244,6 +251,17 @@
                         Uma rede que aproxima pessoas, projetos e territórios, fortalecendo caminhos para que mais
                         meninas e mulheres possam chegar, permanecer e transformar a ciência.
                     </p>
+
+                    <!-- DESTAQUE DO II SEMINÁRIO NA PÁGINA INICIAL (ETAPA 10) -->
+                    <div class="sem-aviso-home mt-6">
+                        <a href="#ii-seminario" onclick="event.preventDefault(); mudarAba('ii-seminario');"
+                            class="sem-aviso-home__btn shadow-md hover:shadow-lg cursor-pointer"
+                            aria-label="Acessar página do II Seminário em 04 e 05 de dezembro">
+                            <span class="sem-aviso-home__selo">Novo</span>
+                            <span>II Seminário · 04 e 05/12</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- GRID: MAPA INTERATIVO E PAINEL DE INFORMAÇÕES -->
@@ -2144,6 +2162,18 @@
             </div>
         </section>
 
+        <!-- SEÇÃO II SEMINÁRIO: ENCONTRO DA REDE MENINAS E MULHERES CIENTISTAS (2026)  -->
+        <!-- Arquitetura: Single Page Application (SPA) alternada via função mudarAba() -->
+        <!-- Isolamento Visual: Escopo .seminario-2026 + renderização modular via components/seminario.js -->
+        <section id="ii-seminario"
+            class="aba-conteudo hidden min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-100/40 via-slate-100/80 to-purple-50/40">
+            <div class="max-w-7xl mx-auto w-full flex flex-col items-center">
+                <div id="seminario-2026-root" class="seminario-2026 w-full">
+                    <!-- Os 7 blocos do II Seminário são injetados dinamicamente por renderizarSeminario() -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- RODAPÉ INSTITUCIONAL FIXADO -->
@@ -2355,8 +2385,10 @@
                 });
             }
 
-            // Ativar visualmente a aba 'inicio' no carregamento
-            mudarAba('inicio');
+            // Ativar visualmente a aba correspondente ao hash da URL (se válido) ou 'inicio' no carregamento
+            const hashInicial = window.location.hash ? window.location.hash.replace('#', '') : '';
+            const abasValidas = ['inicio', 'subsede1', 'subsede2', 'subsede3', 'subsede4', 'publicacoes', 'egressas', 'ii-seminario', 'editais', 'contatos'];
+            mudarAba(abasValidas.includes(hashInicial) ? hashInicial : 'inicio');
         });
     </script>
 
