@@ -48,37 +48,74 @@ const SEMINARIO_CONFIG = {
         dias: [
             {
                 id: 'sexta-04-12',
-                titulo: 'Sexta-feira · 04 de dezembro',
-                subtitulo: 'Encontro das subsedes, relatos e grupos de trabalho',
+                titulo: 'Dia 1',
+                subtitulo: 'Sexta-feira, 04 de dezembro',
                 itens: [
                     {
-                        hora: 'Manhã',
-                        atividade: 'Recepção, credenciamento e abertura com as equipes das 4 subsedes da Rede MeMC',
+                        hora: 'MANHÃ',
+                        atividade: 'Abertura oficial',
+                        detalhes: ['GRUPOS DE TRABALHO - Pesquisadores da rede em diálogo'],
                         destaque: false
                     },
                     {
-                        hora: 'Tarde',
-                        atividade: 'Socialização de pesquisas, atividades e relatos de experiência desenvolvidos pelas instituições e escolas parceiras',
+                        hora: '12h - 14h',
+                        atividade: 'Intervalo para almoço',
+                        destaque: false
+                    },
+                    {
+                        hora: 'TARDE',
+                        atividade: 'GRUPOS DE TRABALHO - Pesquisadores da rede em diálogo',
+                        detalhes: ['Café de encerramento'],
                         destaque: false
                     }
                 ]
             },
             {
                 id: 'sabado-05-12',
-                titulo: 'Sábado · 05 de dezembro',
-                subtitulo: 'Articulação da rede e roda de conversa aberta',
+                titulo: 'Dia 2',
+                subtitulo: 'Sábado, 05 de dezembro',
                 itens: [
                     {
-                        hora: 'Manhã',
-                        atividade: 'Plenária da Rede Meninas e Mulheres Cientistas: avaliação das ações e planejamento dos próximos passos',
+                        hora: '09h',
+                        atividade: 'Recepção e credenciamento',
+                        destaque: false
+                    },
+                    {
+                        hora: '10h',
+                        atividade: 'Abertura do segundo dia de atividades',
+                        destaque: false
+                    },
+                    {
+                        hora: '10h30',
+                        atividade: 'Visita guiada pelo campus da UFSCar',
+                        destaque: false
+                    },
+                    {
+                        hora: '12h',
+                        atividade: 'Almoço',
                         destaque: false
                     },
                     {
                         hora: '13h30',
-                        atividade: 'Roda de conversa aberta à comunidade: "Meninas e mulheres cientistas em rede: reflexões e trajetórias em ciências exatas"',
+                        atividade: 'Roda de Conversa Meninas e Mulheres na Ciência',
                         linkAncora: '#roda-de-conversa',
                         linkTexto: 'saiba mais',
                         destaque: true
+                    },
+                    {
+                        hora: '15h',
+                        atividade: 'Coffee break',
+                        destaque: false
+                    },
+                    {
+                        hora: '15h30',
+                        atividade: 'Rodas de conversa - bolsistas',
+                        destaque: false
+                    },
+                    {
+                        hora: '17h',
+                        atividade: 'Encerramento',
+                        destaque: false
                     }
                 ]
             }
@@ -93,7 +130,7 @@ const SEMINARIO_CONFIG = {
         convidadas: [
             {
                 id: 'edmara-viana',
-                nome: 'Edmara Viana da Silva',
+                nome: 'Ma. Edmara Viana da Silva',
                 iniciais: 'EV',
                 foto: 'img/seminario/seminario-edmara-viana.webp',
                 alt: 'Foto de Edmara Viana da Silva',
@@ -101,7 +138,7 @@ const SEMINARIO_CONFIG = {
             },
             {
                 id: 'paloma-nascimento',
-                nome: 'Paloma Nascimento dos Santos',
+                nome: 'Profa. Dra. Paloma Nascimento dos Santos',
                 iniciais: 'PN',
                 foto: 'img/seminario/seminario-paloma-nascimento.webp',
                 alt: 'Foto de Paloma Nascimento dos Santos',
@@ -292,12 +329,19 @@ function criarBlocoProgramacaoHTML(prog) {
 
             const textoAtividadeHTML = item.destaque
                 ? `<strong class="text-memc-roxo-escuro">${item.atividade}</strong>${linkInternoHTML}`
-                : `<span>${item.atividade}${linkInternoHTML}</span>`;
+                : `<span class="font-semibold text-neutral-800">${item.atividade}</span>${linkInternoHTML}`;
+
+            const detalhesHTML = Array.isArray(item.detalhes) && item.detalhes.length > 0
+                ? item.detalhes.map(linha => `<div class="mt-1 font-semibold text-neutral-700">${linha}</div>`).join('')
+                : '';
 
             return `
                 <li>
                     <span class="sem-hora text-memc-roxo-medio">${item.hora}</span>
-                    <div class="text-sm sm:text-base text-neutral-700 leading-relaxed">${textoAtividadeHTML}</div>
+                    <div class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                        <div>${textoAtividadeHTML}</div>
+                        ${detalhesHTML}
+                    </div>
                 </li>
             `;
         }).join('');
